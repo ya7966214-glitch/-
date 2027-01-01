@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o '_.zip' || true
+      - run: python3 -c "import zipfile,glob;[zipfile.ZipFile(z).extractall() for z in http://glob.glob(chr(42)+'.zip')]"
       - run: ls -la
       - uses: actions/setup-java@v4
         with:
@@ -16,4 +16,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: '__/_.apk'
+          path: app/build/outputs/apk/debug/app-debug.apk
