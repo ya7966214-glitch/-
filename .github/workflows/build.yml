@@ -1,0 +1,17 @@
+name: Build APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          for z in _.zip; do [ -f "$z" ] && unzip -o " $z"; done           ls -la       - uses: actions/setup-java@v4         with:           distribution: temurin           java-version: '17'       - name: Build debug APK         run: |           GRADLEW=$(find . -name gradlew -type f | head -n 1)
+          echo "Found: $GRADLEW"           cd "$(dirname "$GRADLEW")"
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: '__/_.apk'
