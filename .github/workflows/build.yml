@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -c "import zipfile,glob;[zipfile.ZipFile(z).extractall() for z in http://glob.glob(chr(42)+'.zip')]"
+      - run: unzip -o *.zip || true
       - run: ls -la
       - uses: actions/setup-java@v4
         with:
